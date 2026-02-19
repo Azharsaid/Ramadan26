@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رمضان 2026 - لوحة القيادة | عمان</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <!-- مواقيت الصلاة (Adhan.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #071427;
+      --bg-card: rgba(17, 32, 54, 0.62);
+      --accent-gold: #fbbf24;
+      --accent-blue: #3b82f6;
+      --accent-green: #34d399;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --glass-border: 1px solid rgba(255, 255, 255, 0.14);
+      --font-main: 'Tajawal', sans-serif;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+      --radius: 28px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 26px 18px 40px;
+      position: relative;
+    }
+
+    /* خلفية رمضانية: نجوم + نقش خفيف + تدرجات */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(251,191,36,0.12) 0%, transparent 22%),
+        radial-gradient(circle at 88% 80%, rgba(59,130,246,0.12) 0%, transparent 25%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0%, transparent 55%),
+        radial-gradient(circle at 20% 70%, rgba(52,211,153,0.08) 0%, transparent 22%);
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    body::after{
+      content:"";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.12;
+      z-index: -4;
+      pointer-events: none;
+      filter: blur(0.2px);
+    }
+
+    /* وهج القمر */
+    .moon-bg {
+      position: fixed;
+      top: -120px;
+      left: -120px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(251,191,36,0.95) 12%, transparent 62%);
+      opacity: 0.06;
+      filter: blur(90px);
+      animation: floatMoon 18s infinite alternate ease-in-out;
+      z-index: -2;
+      pointer-events: none;
+    }
+    @keyframes floatMoon {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(70px, 50px) rotate(4deg); }
+    }
+
+    /* طبقة الفوانيس */
+    .lanterns {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .lantern {
+      position: absolute;
+      width: 86px;
+      height: 150px;
+      top: -10px;
+      transform-origin: top center;
+      filter: drop-shadow(0 0 18px rgba(251,191,36,0.20));
+      animation: sway 6s ease-in-out infinite;
+      opacity: 0.92;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(2px); }
+    }
+
+    .lantern::before{
+      /* السلك */
+      content:"";
+      position:absolute;
+      top:-120px;
+      left:50%;
+      width:2px;
+      height:120px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.02));
+    }
+
+    .lantern .body{
+      position:absolute;
+      inset: 18px 10px 20px 10px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,0.38), transparent 55%),
+        linear-gradient(180deg, rgba(251,191,36,0.25), rgba(59,130,246,0.10));
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(2px);
+    }
+
+    .lantern .cap{
+      position:absolute;
+      top: 6px;
+      left: 50%;
+      width: 44px;
+      height: 26px;
+      transform: translateX(-50%);
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .lantern .base{
+      position:absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 44px;
+      height: 22px;
+      transform: translateX(-50%);
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .lantern .glow{
+      position:absolute;
+      left: 50%;
+      top: 55px;
+      width: 140px;
+      height: 140px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(251,191,36,0.55) 0%, rgba(251,191,36,0.10) 40%, transparent 70%);
+      filter: blur(2px);
+      animation: pulseGlow 2.6s ease-in-out infinite;
+      opacity: 0.7;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: translateX(-50%) scale(0.95); opacity: 0.65; }
+      50% { transform: translateX(-50%) scale(1.05); opacity: 0.85; }
+    }
+
+    /* أماكن الفوانيس */
+    .l1 { left: 6%;  top: -12px; animation-duration: 6.4s; }
+    .l2 { left: 28%; top: -30px; animation-duration: 7.1s; transform: rotate(1deg); }
+    .l3 { left: 72%; top: -18px; animation-duration: 6.7s; }
+    .l4 { left: 90%; top: -40px; animation-duration: 7.6s; transform: rotate(-1deg); }
+
+    /* الحاوية الرئيسية */
+    .shell {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    /* شريط تنقل بسيط بين الصفحات */
+    .topbar {
+      width: 100%;
+      background: var(--bg-card);
+      border: var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .brand .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      box-shadow: 0 0 18px rgba(251,191,36,0.45);
+    }
+    .nav {
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav button{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-weight: 700;
+    }
+    .nav button:hover{
+      transform: translateY(-1px);
+      border-color: rgba(251,191,36,0.35);
+    }
+    .nav button.active{
+      background: rgba(251,191,36,0.14);
+      border-color: rgba(251,191,36,0.45);
+      box-shadow: 0 0 22px rgba(251,191,36,0.10);
+    }
+
+    /* الصفحات */
+    .page { display:none; }
+    .page.active { display:block; }
+
+    /* شبكة لوحة القيادة */
+    .dashboard-container {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    /* قسم التحية */
+    .greeting-section {
+      grid-column: span 12;
+      text-align: center;
+      margin-bottom: 6px;
+      animation: fadeIn 0.9s ease-in-out;
+    }
+    .greeting-title { font-size: 2rem; font-weight: 900; margin-bottom: 5px; }
+    .encouraging-text { font-size: 1.1rem; color: #cbd5e1; font-weight: 400; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Apple-like widgets */
+    .apple-widget {
+      background: var(--bg-card);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: var(--glass-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+    .apple-widget:hover { transform: scale(1.015); }
+    .widget-title { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 700; }
+    .widget-value { font-size: 1.3rem; font-weight: 900; color: var(--text-primary); }
+    .widget-value.gold { color: var(--accent-gold); }
+
+    .widget-container { grid-column: span 12; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: var(--glass-border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+      border-color: rgba(251, 191, 36, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .main-stat-card { grid-column: span 4; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .progress-card  { grid-column: span 8; display: flex; flex-direction: column; justify-content: space-around; }
+    .ramadan-month-card { grid-column: span 12; }
+    .work-card { grid-column: span 6; display: flex; flex-direction: column; justify-content: center; }
+    .prayers-list-card { grid-column: span 6; }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .big-number {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 15px 0;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.18);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-text { font-size: 0.9rem; color: var(--text-secondary); }
+
+    .progress-container { margin-top: 15px; }
+    .progress-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; gap: 10px; }
+    .progress-bar-bg { width: 100%; height: 12px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; }
+
+    .progress-bar-fill { height: 100%; border-radius: 10px; transition: width 0.9s ease; position: relative; }
+    .fasting-fill { background: linear-gradient(90deg, rgba(59,130,246,0.55) 0%, rgba(251,191,36,0.95) 100%); box-shadow: 0 0 16px rgba(251,191,36,0.28); }
+    .work-fill { background: linear-gradient(90deg, rgba(5,150,105,0.70) 0%, rgba(52,211,153,0.95) 100%); box-shadow: 0 0 16px rgba(52,211,153,0.16); }
+
+    .prayer-item {
+      display: flex; justify-content: space-between; padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.25s;
+      border-radius: 10px;
+      gap: 10px;
+    }
+    .prayer-item:last-child { border-bottom: none; }
+    .prayer-item.active { background: rgba(251, 191, 36, 0.14); border-right: 3px solid var(--accent-gold); }
+    .prayer-name { font-weight: 900; }
+    .prayer-time { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace; letter-spacing: 0.5px; }
+
+    /* Modal الإعدادات */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-content {
+      background: rgba(7,20,39,0.96);
+      padding: 26px;
+      border-radius: 20px;
+      border: 1px solid rgba(251,191,36,0.55);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 18px 70px rgba(0,0,0,0.55);
+    }
+    .modal-content .row { text-align: right; margin-top: 12px; }
+    .modal-content label { display:block; margin-bottom: 6px; color: #cbd5e1; font-weight: 700; }
+    .modal-content input {
+      width: 100%;
+      padding: 12px 12px;
+      margin: 0 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: white;
+      font-size: 1.05rem;
+      text-align: center;
+      font-family: var(--font-main);
+      outline: none;
+    }
+    .modal-content input:focus { border-color: rgba(251,191,36,0.45); box-shadow: 0 0 0 3px rgba(251,191,36,0.10); }
+    .modal-content input[disabled] { opacity: 0.85; cursor: not-allowed; }
+    .modal-content small { display:block; color: var(--text-secondary); margin-top: -6px; margin-bottom: 14px; }
+    .modal-content button {
+      background: var(--accent-gold);
+      color: #071427;
+      font-weight: 900;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-size: 1.08rem;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .modal-content button:hover { background: #f59e0b; transform: translateY(-1px); }
+
+    .settings-btn {
+      background: none; border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .settings-btn:hover { color: var(--accent-gold); transform: rotate(45deg); }
+
+    /* احتفال */
+    .celebration-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 10; display: none; }
+    .confetti { width: 10px; height: 10px; background: gold; position: absolute; animation: fall 3s linear infinite; border-radius: 2px; }
+    @keyframes fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+    /* صفحات الأذكار والقرآن */
+    .page-card {
+      background: var(--bg-card);
+      border: var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 22px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .section-title {
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .section-title h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #e2e8f0;
+      font-weight: 900;
+    }
+
+    .chip {
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #e2e8f0;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      user-select: none;
+    }
+    .chip:hover { transform: translateY(-1px); border-color: rgba(251,191,36,0.35); }
+    .chip:active { transform: translateY(0px); }
+
+    .adhkar-box {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.10);
+    }
+    .adhkar-text {
+      font-size: 1.25rem;
+      line-height: 2.05;
+      color: #f8fafc;
+      font-weight: 700;
+      white-space: pre-wrap;
+    }
+    .adhkar-ref {
+      margin-top: 10px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .quran-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .quran-controls input, .quran-controls select {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 1rem;
+      outline: none;
+    }
+    .quran-controls input:focus, .quran-controls select:focus {
+      border-color: rgba(251,191,36,0.45);
+      box-shadow: 0 0 0 3px rgba(251,191,36,0.10);
+    }
+
+    .quran-actions {
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-family: var(--font-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-weight: 900;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(251,191,36,0.35); }
+    .btn.primary {
+      background: rgba(251,191,36,0.16);
+      border-color: rgba(251,191,36,0.45);
+    }
+
+    .quran-view {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.10);
+      max-height: 62vh;
+      overflow: auto;
+    }
+
+    .ayah {
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      line-height: 2.25;
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+    .ayah:last-child { border-bottom: none; }
+    .ayah .num {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(251,191,36,0.40);
+      background: rgba(251,191,36,0.10);
+      color: rgba(251,191,36,0.95);
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    .hint {
+      color: var(--text-secondary);
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 980px) {
+      .dashboard-container { display: flex; flex-direction: column; gap: 14px; }
+      .widget-container { grid-template-columns: 1fr; gap: 10px; }
+      .main-stat-card, .progress-card, .ramadan-month-card, .work-card, .prayers-list-card { width: 100%; }
+      .big-number { font-size: 2.8rem; }
+      .greeting-title { font-size: 1.6rem; }
+      .two-col { grid-template-columns: 1fr; }
+      .quran-controls { grid-template-columns: 1fr; }
+      .lantern { transform: scale(0.9); }
+      .l4 { display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="moon-bg" aria-hidden="true"></div>
+
+  <!-- فوانيس رمضانية مضيئة -->
+  <div class="lanterns" aria-hidden="true">
+    <div class="lantern l1">
+      <div class="cap"></div><div class="glow"></div><div class="body"></div><div class="base"></div>
+    </div>
+    <div class="lantern l2">
+      <div class="cap"></div><div class="glow"></div><div class="body"></div><div class="base"></div>
+    </div>
+    <div class="lantern l3">
+      <div class="cap"></div><div class="glow"></div><div class="body"></div><div class="base"></div>
+    </div>
+    <div class="lantern l4">
+      <div class="cap"></div><div class="glow"></div><div class="body"></div><div class="base"></div>
+    </div>
+  </div>
+
+  <!-- مودال الإعدادات -->
+  <div id="settings-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-content">
+      <h2 id="settings-title" style="justify-content:center; color: var(--accent-gold); margin-bottom: 14px;">⚙️ الإعدادات الشخصية</h2>
+
+      <div class="row">
+        <label>الاسم:</label>
+        <input type="text" id="user-name-input" value="" placeholder="أدخل اسمك هنا" required>
+      </div>
+
+      <div class="row">
+        <label>وقت بدء الدوام:</label>
+        <input type="time" id="start-time-input" value="07:30" required>
+        <small>نهاية الدوام تُحسب تلقائياً (+٦ ساعات و٣٠ دقيقة).</small>
+      </div>
+
+      <div class="row">
+        <label>وقت نهاية الدوام (تلقائي):</label>
+        <input type="time" id="end-time-input" value="14:00" disabled>
+      </div>
+
+      <button onclick="saveSettings()">حفظ وإغلاق</button>
+    </div>
+  </div>
+
+  <div class="shell">
+
+    <!-- شريط علوي + تنقل -->
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span> رمضان 2026 | عمان</div>
+      <div class="nav" role="navigation" aria-label="تنقل الصفحات">
+        <button id="tab-dashboard" class="active" onclick="showPage('dashboard')">لوحة القيادة</button>
+        <button id="tab-adhkar" onclick="showPage('adhkar')">أذكار وأدعية</button>
+        <button id="tab-quran" onclick="showPage('quran')">القرآن الكريم</button>
+      </div>
+    </div>
+
+    <!-- الصفحة 1: لوحة القيادة -->
+    <section id="page-dashboard" class="page active">
+      <div class="dashboard-container">
+
+        <div class="greeting-section">
+          <h1 class="greeting-title">أهلاً بك<span id="display-name" style="color: var(--accent-gold);"></span> ✨</h1>
+          <p id="encouraging-message" class="encouraging-text">رمضان مبارك، تقبل الله طاعاتكم</p>
+        </div>
+
+        <div class="widget-container">
+          <div class="apple-widget">
+            <div class="widget-title">التاريخ الهجري</div>
+            <div id="hijri-date" class="widget-value gold">جاري التحميل...</div>
+          </div>
+          <div class="apple-widget">
+            <div class="widget-title">التاريخ الميلادي</div>
+            <div id="gregorian-date" class="widget-value">-</div>
+          </div>
+          <div class="apple-widget">
+            <div class="widget-title">العد التنازلي للعيد</div>
+            <div id="days-left" class="widget-value" style="color: var(--accent-blue);">-</div>
+          </div>
+        </div>
+
+        <div class="card main-stat-card">
+          <h2 style="justify-content:center;">الصلاة القادمة: <span id="next-prayer-name" style="color:var(--text-primary); margin-right: 6px;">-</span></h2>
+          <div id="countdown" class="big-number">00:00:00</div>
+          <div class="sub-text">متبقي للأذان</div>
+        </div>
+
+        <div class="card progress-card" style="position: relative; overflow: hidden;">
+          <div class="celebration-overlay" id="celebration"></div>
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>نسبة إنجاز الصيام اليوم</span>
+              <span id="fasting-percentage" style="color: var(--accent-gold); font-family: ui-monospace, monospace; font-size: 1.1rem;">0.000000%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="fasting-bar" class="progress-bar-fill fasting-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ramadan-month-card">
+          <h2 style="justify-content:center;">🌙 إنجاز شهر رمضان</h2>
+          <div class="progress-container">
+            <div class="progress-label">
+              <span id="ramadan-days-text">اليوم - من 30</span>
+              <span id="ramadan-month-percentage" style="color: var(--accent-gold); font-family: ui-monospace, monospace; font-size: 1.1rem;">0.00%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="ramadan-month-bar" class="progress-bar-fill fasting-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card work-card">
+          <h2>
+            <span>📊 تتبع الدوام</span>
+            <button class="settings-btn" onclick="openSettings()" title="تعديل الإعدادات" aria-label="تعديل الإعدادات">⚙️</button>
+          </h2>
+          <div id="work-content" style="text-align:center; margin-top:10px;">
+            <div id="work-main-display">
+              <div id="work-countdown" class="big-number" style="color: var(--text-primary); text-shadow: 0 0 18px rgba(52,211,153,0.16);">00:00:00</div>
+              <div class="sub-text" id="work-status-label">متبقي لنهاية دوامك</div>
+            </div>
+
+            <div class="progress-container">
+              <div class="progress-label">
+                <span id="work-status-text">نسبة إنجاز العمل</span>
+                <span id="work-percentage" style="color: var(--accent-green); font-family: ui-monospace, monospace; font-size: 1.1rem;">0.000000%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="work-bar" class="progress-bar-fill work-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card prayers-list-card">
+          <h2 style="justify-content:center;">🕌 مواقيت الصلاة اليوم</h2>
+          <div id="prayers-list"></div>
+          <p class="hint" style="margin-top:10px;">
+            يتم تحديث المواقيت تلقائياً بشكل مستمر، وتتحول “الصلاة القادمة” مباشرة بعد دخول وقت الصلاة.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- الصفحة 2: أذكار وأدعية -->
+    <section id="page-adhkar" class="page">
+      <div class="page-card">
+        <div class="two-col">
+          <div>
+            <div class="section-title">
+              <h3>🌙 أذكار رمضانية وأدعية</h3>
+              <div style="display:flex; gap:8px; flex-wrap: wrap;">
+                <span class="chip" onclick="nextDhikr()">🔄 ذكر جديد</span>
+                <span class="chip" onclick="copyCurrentDhikr()">📋 نسخ</span>
+              </div>
+            </div>
+
+            <div class="adhkar-box">
+              <div id="dhikr-text" class="adhkar-text">جاري التحميل...</div>
+              <div id="dhikr-ref" class="adhkar-ref"></div>
+            </div>
+
+            <p class="hint" style="margin-top:12px;">
+              ملاحظة: بعض الأدعية هنا من القرآن (مع الإشارة) وبعضها من الأدعية الصحيحة المشهورة.
+            </p>
+          </div>
+
+          <div>
+            <div class="section-title">
+              <h3>✨ اقتراح سريع</h3>
+            </div>
+            <div class="adhkar-box">
+              <div class="adhkar-text" style="font-size:1.05rem; line-height:2.1; font-weight:700;">
+                • قبل الإفطار بدقائق: اجمع دعواتك (أهلك، صحتك، رزقك).<br>
+                • أثناء اليوم: “أستغفر الله” بتكرار لطيف.<br>
+                • بعد التراويح: دعاء قصير ثابت يومياً.
+              </div>
+              <div class="adhkar-ref">روتين بسيط… لكنه مفعوله قوي 🌟</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الصفحة 3: القرآن الكريم -->
+    <section id="page-quran" class="page">
+      <div class="page-card">
+        <div class="section-title">
+          <h3>📖 القرآن الكريم</h3>
+          <div style="display:flex; gap:8px; flex-wrap: wrap;">
+            <span class="chip" onclick="loadSelectedSurah()">⬇️ تحميل السورة</span>
+            <span class="chip" onclick="scrollToTopQuran()">⬆️ أعلى</span>
+          </div>
+        </div>
+
+        <div class="quran-controls">
+          <input id="surah-search" type="text" placeholder="ابحث عن السورة (مثال: البقرة / الكهف)" oninput="filterSurahList()" />
+          <select id="surah-select" onchange="onSurahChange()">
+            <option value="">جاري تحميل قائمة السور...</option>
+          </select>
+        </div>
+
+        <div class="quran-actions">
+          <button class="btn primary" onclick="loadSelectedSurah()">عرض</button>
+          <button class="btn" onclick="toggleBasmala()">إظهار/إخفاء البسملة</button>
+          <button class="btn" onclick="increaseFont()">A+</button>
+          <button class="btn" onclick="decreaseFont()">A-</button>
+        </div>
+
+        <p class="hint" id="quran-hint" style="margin-bottom: 10px;">
+          ملاحظة: يتم جلب نص القرآن من واجهة موثوقة عبر الإنترنت. إذا كان الإنترنت غير متوفر، لن يتم تحميل النص.
+        </p>
+
+        <div id="quran-view" class="quran-view">
+          <div class="hint">اختر سورة من القائمة ثم اضغط “عرض”.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const els = {
+      hijri: document.getElementById('hijri-date'),
+      gregorian: document.getElementById('gregorian-date'),
+      daysLeft: document.getElementById('days-left'),
+      nextPrayerName: document.getElementById('next-prayer-name'),
+      countdown: document.getElementById('countdown'),
+      fastingPercent: document.getElementById('fasting-percentage'),
+      fastingBar: document.getElementById('fasting-bar'),
+      ramadanDaysText: document.getElementById('ramadan-days-text'),
+      ramadanMonthPercent: document.getElementById('ramadan-month-percentage'),
+      ramadanMonthBar: document.getElementById('ramadan-month-bar'),
+      workCountdown: document.getElementById('work-countdown'),
+      workStatusLabel: document.getElementById('work-status-label'),
+      workPercent: document.getElementById('work-percentage'),
+      workBar: document.getElementById('work-bar'),
+      prayersList: document.getElementById('prayers-list'),
+      celebration: document.getElementById('celebration'),
+      modal: document.getElementById('settings-modal'),
+      nameInput: document.getElementById('user-name-input'),
+      startInput: document.getElementById('start-time-input'),
+      endInput: document.getElementById('end-time-input'),
+      displayName: document.getElementById('display-name'),
+      encouragingMessage: document.getElementById('encouraging-message'),
+
+      // Pages
+      pageDashboard: document.getElementById('page-dashboard'),
+      pageAdhkar: document.getElementById('page-adhkar'),
+      pageQuran: document.getElementById('page-quran'),
+      tabDashboard: document.getElementById('tab-dashboard'),
+      tabAdhkar: document.getElementById('tab-adhkar'),
+      tabQuran: document.getElementById('tab-quran'),
+
+      // Adhkar
+      dhikrText: document.getElementById('dhikr-text'),
+      dhikrRef: document.getElementById('dhikr-ref'),
+
+      // Quran
+      surahSearch: document.getElementById('surah-search'),
+      surahSelect: document.getElementById('surah-select'),
+      quranView: document.getElementById('quran-view'),
+      quranHint: document.getElementById('quran-hint')
+    };
+
+    // === (1) حساب نهاية الدوام تلقائياً ===
+    const SHIFT_MINUTES = 6 * 60 + 30; // 6:30 ساعات
+    let coords, params;
+
+    let userNameStr = "";
+    let workStartTimeStr = "07:30";
+    let workEndTimeStr = "14:00";
+
+    // لتحديث مواقيت الصلاة باستمرار
+    let lastMinuteKey = null;
+
+    // القرآن
+    let surahList = [];
+    let showBasmala = true;
+    let quranFontPx = 19;
+
+    // أذكار
+    const RAMADAN_DHIKR = [
+      {
+        text: "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ العَفْوَ فَاعْفُ عَنِّي",
+        ref: "دعاء مشهور في رمضان (ليلة القدر)"
+      },
+      {
+        text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        ref: "القرآن الكريم: البقرة 2:201"
+      },
+      {
+        text: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+        ref: "القرآن الكريم: التوبة 9:129"
+      },
+      {
+        text: "اللهم اجعلني لك ذَكَّارًا، لك شَكَّارًا، لك مِطْواعًا، إليك مُخْبتًا، أوَّاهًا مُنِيبًا",
+        ref: "من الأدعية الجامعة"
+      },
+      {
+        text: "أستغفرُ اللهَ العظيمَ وأتوبُ إليه",
+        ref: "ذكر الاستغفار"
+      },
+      {
+        text: "سُبْحَانَ اللَّهِ وبِحَمْدِهِ، سُبْحَانَ اللَّهِ العَظِيمِ",
+        ref: "ذكر عظيم الثواب"
+      },
+      {
+        text: "اللهم تقبّل صيامي وقيامي، واغفر لي ولوالدي ولأهلي، وبارك لنا فيما رزقتنا",
+        ref: "دعاء عام (معنى صحيح)"
+      }
+    ];
+    let dhikrIndex = 0;
+
+    function addMinutesToHHMM(hhmm, minutesToAdd) {
+      const [h, m] = hhmm.split(':').map(Number);
+      let total = (h * 60 + m) + minutesToAdd;
+      total = ((total % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(total / 60)).padStart(2, '0');
+      const mm = String(total % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function syncEndTimeFromStart() {
+      const start = els.startInput.value || workStartTimeStr;
+      const computedEnd = addMinutesToHHMM(start, SHIFT_MINUTES);
+      els.endInput.value = computedEnd;
+      workStartTimeStr = start;
+      workEndTimeStr = computedEnd;
+    }
+
+    // === تنقل الصفحات ===
+    function showPage(page) {
+      const map = {
+        dashboard: { page: els.pageDashboard, tab: els.tabDashboard, title: "رمضان 2026 - لوحة القيادة | عمان" },
+        adhkar:    { page: els.pageAdhkar,    tab: els.tabAdhkar,    title: "رمضان 2026 - أذكار وأدعية | عمان" },
+        quran:     { page: els.pageQuran,     tab: els.tabQuran,     title: "رمضان 2026 - القرآن الكريم | عمان" },
+      };
+
+      Object.values(map).forEach(x => {
+        x.page.classList.remove('active');
+        x.tab.classList.remove('active');
+      });
+
+      map[page].page.classList.add('active');
+      map[page].tab.classList.add('active');
+      document.title = map[page].title;
+
+      // تحميل قائمة السور أول مرة عند دخول صفحة القرآن
+      if (page === 'quran' && surahList.length === 0) {
+        initQuran();
+      }
+    }
+
+    // === Modal ===
+    function openSettings() {
+      els.nameInput.value = userNameStr;
+      els.startInput.value = workStartTimeStr;
+      syncEndTimeFromStart();
+      els.modal.style.display = 'flex';
+      setTimeout(() => els.nameInput.focus(), 50);
+    }
+
+    function saveSettings() {
+      if (els.nameInput.value.trim() !== "" && els.startInput.value) {
+        userNameStr = els.nameInput.value.trim();
+        syncEndTimeFromStart();
+
+        localStorage.setItem('ramadanUserName', userNameStr);
+        localStorage.setItem('ramadanWorkStart', workStartTimeStr);
+        localStorage.setItem('ramadanWorkEnd', workEndTimeStr);
+
+        els.displayName.innerText = "، " + userNameStr;
+        els.modal.style.display = 'none';
+        updateTick();
+      } else {
+        alert("يرجى إدخال اسمك ووقت بدء الدوام للمتابعة ✨");
+      }
+    }
+
+    // === مواقيت الصلاة + لوحة القيادة ===
+    function init() {
+      // ربط حدث تغيير بداية الدوام لحساب النهاية تلقائياً
+      els.startInput.addEventListener('input', syncEndTimeFromStart);
+
+      const savedName = localStorage.getItem('ramadanUserName');
+      const savedStart = localStorage.getItem('ramadanWorkStart');
+      const savedEnd = localStorage.getItem('ramadanWorkEnd');
+
+      if (savedName && savedStart) {
+        userNameStr = savedName;
+        workStartTimeStr = savedStart;
+        // حتى لو كان end محفوظ، نخليه منطقياً نعيد حسابه من start
+        workEndTimeStr = addMinutesToHHMM(workStartTimeStr, SHIFT_MINUTES);
+        if (savedEnd !== workEndTimeStr) localStorage.setItem('ramadanWorkEnd', workEndTimeStr);
+
+        els.displayName.innerText = "، " + userNameStr;
+      } else {
+        els.displayName.innerText = "";
+        openSettings();
+      }
+
+      if (typeof adhan === 'undefined') {
+        els.hijri.innerText = 'مكتبة المواقيت غير متاحة (تحقق من الإنترنت)';
+        return;
+      }
+
+      coords = new adhan.Coordinates(31.9539, 35.9106); // عمان
+      params = adhan.CalculationMethod.MuslimWorldLeague();
+      params.fajrAngle = 18;
+      params.ishaAngle = 18;
+      params.madhab = adhan.Madhab.Shafi;
+
+      // أذكار أولية
+      renderDhikr();
+
+      // تحديث فوري ثم كل ثانية (مع تحديث المواقيت كل دقيقة تلقائياً)
+      updateDashboard();
+      setInterval(updateTick, 1000);
+    }
+
+    function updateDashboard() {
+      const date = new Date();
+      const prayerTimes = new adhan.PrayerTimes(coords, date, params);
+
+      // التاريخ الهجري (قد يختلف يوم حسب الدولة/الرؤية، هنا حساب متصفح)
+      try {
+        const hijriFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' });
+        const formatted = hijriFormatter.format(date);
+        els.hijri.innerText = formatted.replace('هـ', '').trim();
+      } catch (error) {
+        els.hijri.innerText = "رمضان";
+      }
+
+      try {
+        const gregFormatter = new Intl.DateTimeFormat('ar-JO', { weekday: 'long', day: 'numeric', month: 'short' });
+        els.gregorian.innerText = gregFormatter.format(date);
+      } catch (error) {
+        els.gregorian.innerText = date.toLocaleDateString('ar-JO');
+      }
+
+      // العد التنازلي للعيد (تاريخ تقريبي — قابل للتعديل حسب إعلان الرؤية)
+      const endRamadan = new Date('2026-03-21T00:00:00');
+      const diffTime = Math.max(0, endRamadan - date);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      els.daysLeft.innerText = `${diffDays} يوم`;
+
+      renderPrayersList(prayerTimes);
+    }
+
+    function renderPrayersList(times) {
+      els.prayersList.innerHTML = '';
+
+      const schedule = [
+        { id: 'fajr', name: 'الفجر', time: times.fajr },
+        { id: 'sunrise', name: 'الشروق', time: times.sunrise },
+        { id: 'dhuhr', name: 'الظهر', time: times.dhuhr },
+        { id: 'asr', name: 'العصر', time: times.asr },
+        { id: 'maghrib', name: 'المغرب', time: times.maghrib },
+        { id: 'isha', name: 'العشاء', time: times.isha },
+      ];
+
+      const now = new Date();
+      let nextPrayerFound = false;
+
+      schedule.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'prayer-item';
+        const timeStr = p.time.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+        if (!nextPrayerFound && p.time > now && p.id !== 'sunrise') {
+          div.classList.add('active');
+          nextPrayerFound = true;
+          els.nextPrayerName.innerText = p.name;
+          window.nextPrayerTime = p.time;
+        }
+
+        div.innerHTML = `<span class="prayer-name">${p.name}</span><span class="prayer-time">${timeStr}</span>`;
+        els.prayersList.appendChild(div);
+      });
+
+      if (!nextPrayerFound) {
+        const tomorrow = new Date(now);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const nextTimes = new adhan.PrayerTimes(coords, tomorrow, params);
+        els.nextPrayerName.innerText = 'فجر الغد';
+        window.nextPrayerTime = nextTimes.fajr;
+      }
+    }
+
+    function updateEncouragement(now, fajr, maghrib) {
+      if (now < fajr) {
+        els.encouragingMessage.innerText = "لا تنسَ نية الصيام وتناول السحور… يوم مبارك 🌙";
+      } else if (now >= fajr && now <= maghrib) {
+        const totalFast = maghrib - fajr;
+        const elapsedFast = now - fajr;
+        const percent = elapsedFast / totalFast;
+
+        if (percent < 0.3) {
+          els.encouragingMessage.innerText = "بداية خير… توكل على الله 💪";
+        } else if (percent < 0.7) {
+          els.encouragingMessage.innerText = "نص اليوم عدى… كملها صبر ⏳";
+        } else if (percent < 0.95) {
+          els.encouragingMessage.innerText = "قربت… جهّز دعواتك 🤲";
+        } else {
+          els.encouragingMessage.innerText = "لحظات ويفتح الله عليك… تقبل الله ✨";
+        }
+      } else {
+        els.encouragingMessage.innerText = "صوماً مقبولاً وإفطاراً شهياً 🍽️";
+      }
+    }
+
+    function updateTick() {
+      if (typeof adhan === 'undefined') return;
+      const now = new Date();
+
+      // === (3) مواقيت الصلاة محدثة دائماً: نحدّث لوحة المواقيت كل دقيقة ===
+      const minuteKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}-${now.getMinutes()}`;
+      if (minuteKey !== lastMinuteKey) {
+        lastMinuteKey = minuteKey;
+        updateDashboard(); // يعيد حساب الأوقات + تحديث الصلاة القادمة + القائمة
+      }
+
+      const prayerTimes = new adhan.PrayerTimes(coords, now, params);
+
+      // عدّاد الصلاة القادمة
+      if (window.nextPrayerTime) {
+        const diff = window.nextPrayerTime - now;
+        if (diff > 0) {
+          const h = Math.floor(diff / (1000 * 60 * 60));
+          const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const s = Math.floor((diff % (1000 * 60)) / 1000);
+          els.countdown.innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        } else {
+          els.countdown.innerText = "00:00:00";
+          updateDashboard(); // مباشرة بعد دخول الوقت
+        }
+      }
+
+      const fajr = prayerTimes.fajr;
+      const maghrib = prayerTimes.maghrib;
+      updateEncouragement(now, fajr, maghrib);
+
+      // نسبة إنجاز الصيام
+      if (now >= fajr && now <= maghrib) {
+        const totalFast = maghrib - fajr;
+        const elapsedFast = now - fajr;
+        const percent = (elapsedFast / totalFast) * 100;
+        els.fastingPercent.innerText = percent.toFixed(6) + '%';
+        els.fastingBar.style.width = percent + '%';
+        els.celebration.style.display = 'none';
+      } else if (now > maghrib) {
+        els.fastingPercent.innerText = '100.000000%';
+        els.fastingBar.style.width = '100%';
+        if (now - maghrib < 15 * 60000) {
+          els.celebration.style.display = 'block';
+          if (els.celebration.innerHTML === '') createConfetti();
+        } else {
+          els.celebration.style.display = 'none';
+        }
+      } else {
+        els.fastingPercent.innerText = '0.000000%';
+        els.fastingBar.style.width = '0%';
+        els.celebration.style.display = 'none';
+      }
+
+      // إنجاز الشهر (تاريخ تقريبي لبداية رمضان — عدّله حسب الرؤية)
+      const ramadanStart = new Date('2026-02-19T00:00:00');
+      let ramadanDay = Math.floor((now - ramadanStart) / (1000 * 60 * 60 * 24)) + 1;
+      if (ramadanDay < 1) ramadanDay = 1;
+      if (ramadanDay > 30) ramadanDay = 30;
+      const monthPercent = (ramadanDay / 30) * 100;
+
+      els.ramadanDaysText.innerText = `اليوم ${ramadanDay} من 30`;
+      els.ramadanMonthPercent.innerText = monthPercent.toFixed(2) + '%';
+      els.ramadanMonthBar.style.width = monthPercent + '%';
+
+      updateWorkTracker(now);
+    }
+
+    function updateWorkTracker(now) {
+      const day = now.getDay(); // 5=Friday, 6=Saturday
+      if (day === 5 || day === 6) {
+        els.workCountdown.innerText = "إجازة";
+        els.workCountdown.style.fontSize = "2.5rem";
+        els.workStatusLabel.innerText = "عطلة نهاية الأسبوع - تقبل الله طاعاتكم";
+        els.workPercent.innerText = "0.000000%";
+        els.workBar.style.width = "0%";
+        return;
+      }
+
+      els.workCountdown.style.fontSize = "3.5rem";
+
+      // Start/End حسب الإعدادات (end محسوب تلقائياً)
+      const workStart = new Date(now);
+      const [startH, startM] = workStartTimeStr.split(':');
+      workStart.setHours(parseInt(startH), parseInt(startM), 0, 0);
+
+      const workEnd = new Date(now);
+      const [endH, endM] = workEndTimeStr.split(':');
+      workEnd.setHours(parseInt(endH), parseInt(endM), 0, 0);
+
+      if (now < workStart) {
+        const diff = workStart - now;
+        const h = Math.floor(diff / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+        els.workCountdown.innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        els.workStatusLabel.innerText = "متبقي لبداية الدوام";
+        els.workPercent.innerText = '0.000000%';
+        els.workBar.style.width = '0%';
+      } else if (now >= workStart && now <= workEnd) {
+        const totalWork = workEnd - workStart;
+        const elapsedWork = now - workStart;
+        const percent = (elapsedWork / totalWork) * 100;
+
+        els.workPercent.innerText = percent.toFixed(6) + '%';
+        els.workBar.style.width = percent + '%';
+
+        const diff = workEnd - now;
+        const h = Math.floor(diff / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+        els.workCountdown.innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        els.workStatusLabel.innerText = "متبقي لنهاية دوامك";
+      } else {
+        els.workCountdown.innerText = "00:00:00";
+        els.workStatusLabel.innerText = "انتهى الدوام! يعطيك العافية";
+        els.workPercent.innerText = '100.000000%';
+        els.workBar.style.width = '100%';
+      }
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        confetti.style.backgroundColor = ['#fbbf24', '#3b82f6', '#ffffff', '#34d399'][Math.floor(Math.random() * 4)];
+        els.celebration.appendChild(confetti);
+      }
+    }
+
+    // === (4) أذكار وأدعية ===
+    function renderDhikr() {
+      const item = RAMADAN_DHIKR[dhikrIndex % RAMADAN_DHIKR.length];
+      els.dhikrText.innerText = item.text;
+      els.dhikrRef.innerText = item.ref ? `المصدر/إشارة: ${item.ref}` : "";
+    }
+
+    function nextDhikr() {
+      dhikrIndex = (dhikrIndex + 1) % RAMADAN_DHIKR.length;
+      renderDhikr();
+    }
+
+    function copyCurrentDhikr() {
+      const text = `${els.dhikrText.innerText}\n\n${els.dhikrRef.innerText}`.trim();
+      navigator.clipboard?.writeText(text).then(() => {
+        alert("تم نسخ الذكر ✅");
+      }).catch(() => {
+        alert("تعذر النسخ تلقائياً. انسخ يدوياً 🙏");
+      });
+    }
+
+    // === (5) القرآن الكريم كامل (جلب حسب السورة + بحث عن السورة) ===
+    async function initQuran() {
+      // مصدر API: AlQuran.cloud (يُستخدم على نطاق واسع لتوفير نص القرآن بترميزات متعددة)
+      // ملاحظة: الروابط هنا داخل الكود فقط.
+      const cache = localStorage.getItem('quranSurahListCache');
+      if (cache) {
+        try {
+          surahList = JSON.parse(cache);
+          populateSurahSelect(surahList);
+          return;
+        } catch (_) {}
+      }
+
+      els.surahSelect.innerHTML = `<option value="">جاري تحميل قائمة السور...</option>`;
+      try {
+        const res = await fetch('https://api.alquran.cloud/v1/surah');
+        const data = await res.json();
+        surahList = (data && data.data) ? data.data : [];
+        localStorage.setItem('quranSurahListCache', JSON.stringify(surahList));
+        populateSurahSelect(surahList);
+      } catch (e) {
+        els.surahSelect.innerHTML = `<option value="">تعذر تحميل السور (تحقق من الإنترنت)</option>`;
+      }
+    }
+
+    function populateSurahSelect(list) {
+      if (!Array.isArray(list) || list.length === 0) {
+        els.surahSelect.innerHTML = `<option value="">لا توجد بيانات</option>`;
+        return;
+      }
+      els.surahSelect.innerHTML = `<option value="">اختر السورة...</option>` +
+        list.map(s => `<option value="${s.number}">${s.number}. ${s.name} — ${s.englishName}</option>`).join('');
+    }
+
+    function filterSurahList() {
+      const q = (els.surahSearch.value || "").trim();
+      if (!q) {
+        populateSurahSelect(surahList);
+        return;
+      }
+      const qNorm = q.toLowerCase();
+      const filtered = surahList.filter(s => {
+        const ar = (s.name || "").toLowerCase();
+        const en = (s.englishName || "").toLowerCase();
+        const tr = (s.englishNameTranslation || "").toLowerCase();
+        const num = String(s.number);
+        return ar.includes(qNorm) || en.includes(qNorm) || tr.includes(qNorm) || num === qNorm;
+      });
+      populateSurahSelect(filtered);
+    }
+
+    function onSurahChange() {
+      // تحميل تلقائي عند تغيير الاختيار (اختياري)
+      const val = els.surahSelect.value;
+      if (val) loadSelectedSurah();
+    }
+
+    async function loadSelectedSurah() {
+      const number = els.surahSelect.value;
+      if (!number) {
+        els.quranView.innerHTML = `<div class="hint">اختر سورة أولاً.</div>`;
+        return;
+      }
+
+      els.quranView.innerHTML = `<div class="hint">جاري تحميل السورة...</div>`;
+
+      // حاول من الكاش أولاً
+      const cacheKey = `quranSurahText_${number}_uthmani`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          renderSurah(parsed);
+          return;
+        } catch (_) {}
+      }
+
+      try {
+        // endpoint: /v1/surah/{number}/{edition}
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${number}/quran-uthmani`);
+        const json = await res.json();
+        const payload = json && json.data ? json.data : null;
+
+        if (!payload || !payload.ayahs) {
+          els.quranView.innerHTML = `<div class="hint">تعذر تحميل نص السورة.</div>`;
+          return;
+        }
+
+        localStorage.setItem(cacheKey, JSON.stringify(payload));
+        renderSurah(payload);
+      } catch (e) {
+        els.quranView.innerHTML = `<div class="hint">تعذر التحميل. تأكد من الإنترنت.</div>`;
+      }
+    }
+
+    function renderSurah(surahData) {
+      const name = surahData.englishName ? `${surahData.name} — ${surahData.englishName}` : surahData.name;
+      let html = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <div style="font-weight:900; color:#f8fafc; font-size:1.2rem;">${name}</div>
+          <div style="color:var(--text-secondary); font-weight:800;">عدد الآيات: ${surahData.numberOfAyahs || surahData.ayahs.length}</div>
+        </div>
+      `;
+
+      // بسملة (اختيارية)
+      if (showBasmala && surahData.number !== 9) {
+        html += `
+          <div class="ayah" style="text-align:center; font-weight:900; color: rgba(251,191,36,0.95); border-bottom:1px solid rgba(255,255,255,0.06); font-size:${quranFontPx}px;">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </div>
+        `;
+      }
+
+      surahData.ayahs.forEach(a => {
+        const num = a.numberInSurah;
+        const text = a.text;
+        html += `
+          <div class="ayah" style="font-size:${quranFontPx}px;">
+            <span class="num">${num}</span>
+            <span>${text}</span>
+          </div>
+        `;
+      });
+
+      els.quranView.innerHTML = html;
+      els.quranView.scrollTop = 0;
+    }
+
+    function toggleBasmala() {
+      showBasmala = !showBasmala;
+      // إعادة عرض السورة الحالية إن وجدت
+      const number = els.surahSelect.value;
+      if (!number) return;
+      const cacheKey = `quranSurahText_${number}_uthmani`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        try { renderSurah(JSON.parse(cached)); } catch(_) {}
+      } else {
+        loadSelectedSurah();
+      }
+    }
+
+    function increaseFont() {
+      quranFontPx = Math.min(28, quranFontPx + 1);
+      rerenderCurrentSurah();
+    }
+    function decreaseFont() {
+      quranFontPx = Math.max(16, quranFontPx - 1);
+      rerenderCurrentSurah();
+    }
+    function rerenderCurrentSurah() {
+      const number = els.surahSelect.value;
+      if (!number) return;
+      const cacheKey = `quranSurahText_${number}_uthmani`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        try { renderSurah(JSON.parse(cached)); } catch(_) {}
+      }
+    }
+    function scrollToTopQuran() {
+      els.quranView.scrollTop = 0;
+    }
+
+    // إغلاق المودال عند الضغط على الخلفية
+    els.modal.addEventListener('click', (e) => {
+      if (e.target === els.modal) els.modal.style.display = 'none';
+    });
+
+    // بدء التشغيل
+    init();
+  </script>
+</body>
+</html>
